@@ -1,0 +1,137 @@
+/* ==========================================================================
+   ESTILOS GENERALES Y VARIABLES
+   ========================================================================== */
+:root {
+    --azul-cielo: #0077b6;
+    --verde-andino: #2a9d8f;
+    --naranja-acento: #e76f51;
+    --texto-oscuro: #264653;
+    --blanco: #ffffff;
+    --fondo-claro: #f4f1de;
+    --sombra-suave: 0 8px 16px rgba(0,0,0,0.1);
+}
+
+* { 
+    margin: 0; 
+    padding: 0; 
+    box-sizing: border-box; 
+}
+
+body {
+    background-color: var(--fondo-claro);
+    color: var(--texto-oscuro);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.8;
+    padding-bottom: 50px;
+}
+
+/* ==========================================================================
+   HEADER Y LOGO (CORREGIDO)
+   ========================================================================== */
+header {
+    background: var(--blanco);
+    padding: 2rem;
+    text-align: center;
+    box-shadow: var(--sombra-suave);
+    margin-bottom: 2rem;
+}
+
+.logo-principal {
+    display: block;
+    width: 150px; /* Tamaño óptimo para logo */
+    height: auto;
+    margin: 0 auto 15px auto;
+    transition: transform 0.3s ease;
+}
+
+h1 { 
+    color: var(--azul-cielo); 
+    font-size: 1.8rem; 
+    margin-bottom: 1rem; 
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--texto-oscuro);
+    font-weight: bold;
+    padding: 5px 10px;
+    transition: color 0.3s;
+}
+
+nav a:hover, nav a.active { 
+    color: var(--naranja-acento); 
+    border-bottom: 2px solid var(--naranja-acento);
+}
+
+/* ==========================================================================
+   CONTENIDO PRINCIPAL
+   ========================================================================== */
+main { 
+    max-width: 1000px; 
+    margin: 0 auto; 
+    padding: 0 20px; 
+}
+
+.hero, .coleccion, .modelo-ficha, .formulario-pedidos {
+    background: var(--blanco);
+    padding: 2rem;
+    border-radius: 12px;
+    margin-bottom: 2rem;
+    box-shadow: var(--sombra-suave);
+}
+
+.btn {
+    display: inline-block;
+    background-color: var(--naranja-acento);
+    color: var(--blanco);
+    padding: 12px 25px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: bold;
+    margin-top: 10px;
+    transition: transform 0.2s;
+}
+
+.btn:hover { transform: scale(1.05); }
+
+/* ==========================================================================
+   TABLAS Y ELEMENTOS ESPECIALES
+   ========================================================================== */
+.tabla-contenedor { overflow-x: auto; margin: 1rem 0; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 12px; border: 1px solid #ddd; text-align: left; }
+th { background-color: var(--verde-andino); color: var(--blanco); }
+
+.img-producto-catalogo {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 12px;
+}
+
+.img-ficha-modelo {
+    width: 100%;
+    max-width: 300px;
+    height: auto;
+    border-radius: 8px;
+    display: block;
+    margin-bottom: 15px;
+}
+
+/* ==========================================================================
+   FORMULARIO DE CONTACTO
+   ========================================================================== */
+form { display: flex; flex-direction: column; gap: 15px; }
+label { font-weight: bold; }
+input, textarea { padding: 10px; border: 1px solid #ccc; border-radius: 5px; }
+
+footer { text-align: center; margin-top: 40px; font-size: 0.9rem; color: #666; }
