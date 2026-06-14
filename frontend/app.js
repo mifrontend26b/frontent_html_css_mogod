@@ -1,9 +1,9 @@
 document.getElementById('formPedido').addEventListener('submit', async function(e) {
-    e.preventDefault(); // Detiene la recarga de página por defecto
+    e.preventDefault(); // Detiene la recarga de página por defecto( detiene posibles errores de memoria residual en el navegador)
 
     const mensajeDiv = document.getElementById('statusMensaje');
     
-    // Agrupación estricta de datos del formulario
+    // Agrupación estricta de datos del formulario  de la pag de contactos
     const datosFormulario = {
         nombre: document.getElementById('nombre').value,
         correo: document.getElementById('correo').value,
@@ -12,7 +12,7 @@ document.getElementById('formPedido').addEventListener('submit', async function(
         detalles: document.getElementById('detalles').value
     };
 
-    // Cambiar estado visual a cargando
+    // Cambiar estado visual a cargando( mejorar experienci U.X)
     mensajeDiv.style.display = 'block';
     mensajeDiv.style.backgroundColor = '#eae6df';
     mensajeDiv.style.color = '#264653';
@@ -31,7 +31,7 @@ document.getElementById('formPedido').addEventListener('submit', async function(
         const resultado = await respuesta.json();
 
         if (respuesta.ok) {
-            // Respuesta exitosa (Código HTTP 201)
+            // Respuesta exitosa (Código HTTP 201, MUY VALIDO PARA LA PRUEBA Y PUESTA A  EN PRODUCCION))
             mensajeDiv.style.backgroundColor = '#d4edda';
             mensajeDiv.style.color = '#155724';
             mensajeDiv.textContent = '¡Éxito! Tu pedido ha sido guardado de forma segura en la base de datos de MongoDB.';

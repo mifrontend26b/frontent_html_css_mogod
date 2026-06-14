@@ -1,6 +1,11 @@
 /* ==========================================================================
-   ESTILOS GENERALES Y VARIABLES
-   ========================================================================== */
+   Estilos generales y variables de diseño según tipo de pág web.
+   ========================================================================== 
+/**
+ *  el uso del root como  un elemento que representa la raíz del documento (el bloque <html>).
+ * Lo usamos aquí para declarar Variables Css Globales. 
+ *  formato :Sintaxis: --nombre-variable: valor;valores según bocetos hechos con figma.com
+ **/
 :root {
     --azul-cielo: #0077b6;
     --verde-andino: #2a9d8f;
@@ -8,9 +13,15 @@
     --texto-oscuro: #264653;
     --blanco: #ffffff;
     --fondo-claro: #f4f1de;
-    --sombra-suave: 0 8px 16px rgba(0,0,0,0.1);
+    --sombra-suave: 0 8px 16px rgba(0,0,0,0.1); /* Sintaxis box-shadow: despl-x despl-y difuminado color */
 }
 
+/**
+ * uso del selector universal (*) aplica las propiedades a  todos los elementos del DOM.
+ * Es  vital para el "Reset CSS" inicial.
+ * box-sizing: border-box; es clave: hace que el padding y el border se incluyan dentro del ancho total 
+ * del elemento, evitando que los contenedores definidos  se desborden .
+ */
 * { 
     margin: 0; 
     padding: 0; 
@@ -18,30 +29,31 @@
 }
 
 body {
-    background-color: var(--fondo-claro);
+    background-color: var(--fondo-claro); /* Uso de la función var() para invocar variables declaradas en :root */
     color: var(--texto-oscuro);
+    /* Tipografía "fallback": si el sistema del usuario no tiene Segoe UI, intentar Tahoma, y así hasta una genérica sans-serif */
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    line-height: 1.8;
+    line-height: 1.8; /* Controla la distancia entre líneas de texto para mejorar la legibilidad, ver diferencia on diseño de bocetos */
     padding-bottom: 50px;
 }
 
 /* ==========================================================================
-   HEADER Y LOGO (CORREGIDO)
+   HEADER Y LOGO (CORREGIDO, el tamaño incial era muy desproporcionado)
    ========================================================================== */
 header {
     background: var(--blanco);
-    padding: 2rem;
+    padding: 2rem; /* Unidad relativa rem: 2 veces el tamaño de fuente del elemento raíz (normalmente 1rem = 16px) */
     text-align: center;
     box-shadow: var(--sombra-suave);
     margin-bottom: 2rem;
 }
 
 .logo-principal {
-    display: block;
-    width: 150px; /* Tamaño óptimo para logo */
-    height: auto;
-    margin: 0 auto 15px auto;
-    transition: transform 0.3s ease;
+    display: block; /* Convertimos la imagen de línea a bloque para poder usar márgenes automáticos */
+    width: 150px; 
+    height: auto; /* Mantiene la proporción  de la imagen para que no se deforme */
+    margin: 0 auto 15px auto; /* Truco de centrado: Arriba 0, Izquierda/Derecha Automático (centrar el bloque), Abajo 15px */
+    transition: transform 0.3s ease; /* Prepara el elemento para una animación suave cuando cambie su estado */
 }
 
 h1 { 
@@ -50,8 +62,15 @@ h1 {
     margin-bottom: 1rem; 
 }
 
+/**
+ * definicion final del Flexbox para el menú de navegación:
+
+ * justify-content: center; alinea los elementos hijos (li) de forma horizontal en el centro.
+ * gap: 20px; define la separación física entre los elementos sin usar márgenes individuales.
+ * flex-wrap: wrap; es vital para  que la Web Responsiva, de la proxima asignacion 3.2: si el menú no cabe en pantallas móviles, los enlaces bajan automáticamente.
+ */
 nav ul {
-    list-style: none;
+    list-style: none; /* Elimina los puntos o viñetas por defecto de la lista */
     display: flex;
     justify-content: center;
     gap: 20px;
@@ -59,37 +78,41 @@ nav ul {
 }
 
 nav a {
-    text-decoration: none;
+    text-decoration: none; /* Quita el subrayado azul que traen los enlaces (etiquetas <a>) por defecto */
     color: var(--texto-oscuro);
     font-weight: bold;
     padding: 5px 10px;
-    transition: color 0.3s;
+    transition: color 0.3s; /* Suaviza el cambio de color al pasar el cursor */
 }
 
+/**
+ * Selectores combinados y Seudoclases:
+ * nav a:hover -> Se activa cuando el usuario pasa el mouse sobre el enlace.
+ * nav a.active -> Clase personalizada para identificar en qué página web está parado el usuario actualmente.
+ */
 nav a:hover, nav a.active { 
     color: var(--naranja-acento); 
     border-bottom: 2px solid var(--naranja-acento);
-}
 
 /* ==========================================================================
-   CONTENIDO PRINCIPAL
+   CONTENIDO PRINCIPAL ( definicion de  aspecto definitivo de body html)
    ========================================================================== */
 main { 
-    max-width: 1000px; 
-    margin: 0 auto; 
-    padding: 0 20px; 
+    max-width: 1000px; /* Ancho máximo del contenedor en pantallas grandes */
+    margin: 0 auto; /* Centra horizontalmente todo el bloque principal en la pantalla */
+    padding: 0 20px; /* Espaciado interno en los lados para que el texto no toque los bordes en teléfonos */
 }
 
 .hero, .coleccion, .modelo-ficha, .formulario-pedidos {
     background: var(--blanco);
     padding: 2rem;
-    border-radius: 12px;
+    border-radius: 12px; /* Redondeado de esquinas estético */
     margin-bottom: 2rem;
     box-shadow: var(--sombra-suave);
 }
 
 .btn {
-    display: inline-block;
+    display: inline-block; /* Permite aplicar paddings y márgenes verticales a un elemento que originalmente es de línea */
     background-color: var(--naranja-acento);
     color: var(--blanco);
     padding: 12px 25px;
@@ -97,19 +120,48 @@ main {
     text-decoration: none;
     font-weight: bold;
     margin-top: 10px;
-    transition: transform 0.2s;
+    transition: transform 0.2s; /* Habilita la animación para el escalado del efecto hover */
 }
 
+/* Efecto interactivo micro-interacción: agranda el botón un 5% al posicionarse sobre él */
 .btn:hover { transform: scale(1.05); }
 
 /* ==========================================================================
    TABLAS Y ELEMENTOS ESPECIALES
    ========================================================================== */
-.tabla-contenedor { overflow-x: auto; margin: 1rem 0; }
-table { width: 100%; border-collapse: collapse; }
-th, td { padding: 12px; border: 1px solid #ddd; text-align: left; }
-th { background-color: var(--verde-andino); color: var(--blanco); }
+/**
+ * Control de desbordamiento en tablas:
+ 
+ * genera una barra de desplazamiento horizontal interna solo para la tabla, evitando romper todo el layout del sitio.
+ */
+.tabla-contenedor { 
+    overflow-x: auto; 
+    margin: 1rem 0; 
+}
 
+table { 
+    width: 100%; 
+    border-collapse: collapse; /* Une los bordes dobles de las celdas en un solo borde limpio */
+}
+
+th, td { 
+    padding: 12px; 
+    border: 1px solid #ddd; 
+    text-align: left; 
+}
+
+th { 
+    background-color: var(--verde-andino); 
+    color: var(--blanco); 
+}
+
+/**
+ * Propiedades críticas para el manejo técnico de imágenes en catálogos:
+ * width: 100%; obliga a la imagen a adaptarse al ancho de su contenedor.
+ * height: 220px; define una altura fija uniforme para mantener la simetría del diseño.
+ * object-fit: cover; ¡ESENCIAL! Corta e introduce la imagen de forma inteligente dentro de los 220px de alto 
+
+ */
 .img-producto-catalogo {
     width: 100%;
     height: 220px;
@@ -120,7 +172,7 @@ th { background-color: var(--verde-andino); color: var(--blanco); }
 
 .img-ficha-modelo {
     width: 100%;
-    max-width: 300px;
+    max-width: 300px; /* Restringe el tamaño máximo para que la imagen no se vuelva gigante en monitores grandes */
     height: auto;
     border-radius: 8px;
     display: block;
@@ -130,8 +182,32 @@ th { background-color: var(--verde-andino); color: var(--blanco); }
 /* ==========================================================================
    FORMULARIO DE CONTACTO
    ========================================================================== */
-form { display: flex; flex-direction: column; gap: 15px; }
-label { font-weight: bold; }
-input, textarea { padding: 10px; border: 1px solid #ccc; border-radius: 5px; }
+/**
+ * Flexbox en Formularios:
+ * Al poner el formulario en display: flex; con flex-direction: column;, obligamos a que las etiquetas (labels), 
+ * las cajas de texto (inputs) y el botón se apilen verticalmente uno debajo del otro, respetando el orden lógico.
+ */
+form { 
+    display: flex; 
+    flex-direction: column; 
+    gap: 15px; 
+}
 
-footer { text-align: center; margin-top: 40px; font-size: 0.9rem; color: #666; }
+label { 
+    font-weight: bold; 
+}
+
+input, textarea { 
+    padding: 10px; 
+    border: 1px solid #ccc; 
+    border-radius: 5px; 
+}
+
+footer { 
+    text-align: center; 
+    margin-top: 40px; 
+    font-size: 0.9rem; 
+    color: #666; 
+}
+
+/* queda pendiente ajustes de tipo de letra y color para aproximas aun mas diseño boceto y ajustar diseño responsivo final de la WEB */
